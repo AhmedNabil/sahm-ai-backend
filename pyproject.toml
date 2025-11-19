@@ -1,0 +1,155 @@
+[tool.coverage.run]
+branch = true
+source = ["src"]
+
+[tool.coverage.report]
+exclude_lines = ['if TYPE_CHECKING:']
+show_missing = true
+
+[tool.pytest.ini_options]
+addopts = [
+  "--cov",
+  "--cov-report=html:/coverage/html",
+  "--cov-report=xml:/coverage/coverage.xml",
+  "--html=/reports/unittests/html/index.html",
+  "--junitxml=/reports/unittests/junit.xml",
+]
+asyncio_mode = "auto"
+
+[project]
+name = "ai-agents"
+version = "1.0.0"
+description = "AI Agents Service with LangGraph and FastAPI"
+requires-python = ">=3.11,<4"
+readme = 'README.md'
+dependencies = [
+  "email-validator>=2.0.0",
+  "python-dotenv>=1.0.0",
+  "fastapi>=0.100.0",
+  "uvicorn>=0.20.0",
+  "pydantic>=2.0.0",
+  "pydantic-settings>=2.0.0",
+  "python-jose[cryptography]",
+  "passlib[bcrypt]",
+  "bcrypt==4.2.1",
+  "python-multipart",
+  "httpx",
+  "sqlmodel>=0.0.27",
+  "asyncpg>=0.29.0",
+  "psutil>=6.1.0",
+  "greenlet>=3.1.1",
+  "pyasn1-modules>=0.4.1",
+  "alembic>=1.13.0",
+  "psycopg2-binary>=2.9.0",
+  "langchain>=1.0.0",
+  "langchain-core>=1.0.0",
+  "langchain-openai>=1.0.0",
+  "langchain-anthropic>=1.0.0",
+  "langchain-community>=0.3.0,<1.0.0",
+  "langchain-tavily>=0.1.0",
+  "langgraph>=1.0.0",
+  "structlog>=24.1.0",
+  "slowapi>=0.1.9",
+  "starlette-prometheus>=0.10.0",
+  "prometheus-client>=0.21.1",
+  "redis>=5.0.0",
+  "celery>=5.3.0",
+  "circuitbreaker>=2.0.0",
+  "locust>=2.20.0",
+  "opentelemetry-api>=1.20.0",
+  "opentelemetry-sdk>=1.20.0",
+  "opentelemetry-instrumentation-fastapi>=0.41b0",
+  "opentelemetry-exporter-prometheus>=0.41b0",
+  "livekit>=0.18.0",
+  "livekit-agents[elevenlabs]>=0.12.0",
+  "livekit-plugins-deepgram>=0.9.0",
+  "livekit-plugins-openai>=0.9.0",
+  "livekit-plugins-silero>=0.9.0",
+  "livekit-plugins-langchain>=0.2.0",
+  "livekit-plugins-turn-detector>=0.2.0",
+  "langgraph-supervisor>=0.0.30",
+  "pyyaml>=6.0.0",
+  "jinja2>=3.1.0",
+  "rich (>=14.2.0,<15.0.0)",
+  "transformers>=4.57.1",
+  "langgraph-cli[inmem]>=0.4.7",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = [
+  "src/api",
+  "src/agents",
+  "src/consts",
+  "src/core",
+  "src/domain",
+  "src/enums",
+  "src/errors",
+  "src/infrastructure",
+  "src/models",
+  "src/schemas",
+  "src/services",
+  "scripts",
+]
+
+[tool.hatch.metadata]
+allow-direct-references = true
+
+[dependency-groups]
+dev = [
+  "autopep8>=2.3.1",
+  "ruff>=0.8.2",
+  "pytest>=8.3.4",
+  "pytest-sugar>=1.0.0",
+  "pytest-cov>=6.0.0",
+  "pytest-html>=4.1.1",
+  "pytest-asyncio>=0.23.0",
+  "aiosqlite>=0.19.0",
+  "mypy>=1.8.0",
+  "langgraph-cli>=0.4.7",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project.scripts]
+migrate = "scripts.commands:migrate"
+serve = "scripts.commands:serve"
+worker = "scripts.commands:worker"
+dev = "scripts.commands:dev"
+
+[tool.ruff]
+exclude = [".ruff_cache", ".svn", ".tox", ".venv", "dist"]
+
+line-length = 88
+indent-width = 4
+
+[tool.ruff.lint]
+select = [
+  # pycodestyle
+  "E",
+  # Pyflakes
+  "F",
+  # pyupgrade
+  "UP",
+  # flake8-bugbear
+  "B",
+  # flake8-simplify
+  "SIM",
+  # isort
+  "I",
+]
+ignore = [
+  "B008",   # FastAPI Depends() in function arguments is correct pattern
+  "B904",   # raise-without-from is acceptable in many cases
+  "E501",   # line-too-long - we prefer readability over strict length
+  "E712",   # == True comparisons are explicit and clear
+  "F405",   # star imports used intentionally for convenience
+  "F403",   # star imports used intentionally
+  "SIM105", # try-except-pass is clearer than contextlib.suppress
+]
+
+fixable = ["ALL"]
+unfixable = []
+
+# mypy configuration moved to mypy.ini file
